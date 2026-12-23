@@ -23,6 +23,7 @@ folder for its topic.
     - [VariableInC.c](#variableincc)
     - [ConstantsInC.c](#constantsincc)
     - [DataTypesInC.C](#datatypesincc)
+    - [sizeofwithoutSizeOfOperator.c](#sizeofwithoutsizeofoperatorc)
   - [Arrays](#arrays)
     - [ReverseArrayInPlace.c](#reversearrayinplacec)
   - [Input and text output](#input-and-text-output)
@@ -234,6 +235,20 @@ The variable of type char is storing A
 The variable of type phrase is storing My Name is Bharath
 My Favourite number is 500
 ```
+
+#### sizeofwithoutSizeOfOperator.c
+
+**Problem:** Find the size of a variable without using the `sizeof` operator.
+
+**Logic:** Form a pointer to the byte after the variable and subtract the
+variable's starting address. The pointers are cast to `char *` so the
+subtraction is measured in bytes rather than in elements of the variable's
+type.
+
+**Flow:** Start → declare a `uint32_t` variable → calculate and print its size
+in bytes → End.
+
+---
 
 ### Arrays
 
