@@ -26,6 +26,8 @@ folder for its topic.
     - [sizeofwithoutSizeOfOperator.c](#sizeofwithoutsizeofoperatorc)
   - [Arrays](#arrays)
     - [ReverseArrayInPlace.c](#reversearrayinplacec)
+  - [Linked lists](#linked-lists)
+    - [BasicLinkedList.c](#basiclinkedlistc)
   - [Input and text output](#input-and-text-output)
     - [InputFromUser.c](#inputfromuserc)
     - [InputFullString.c](#inputfullstringc)
@@ -280,6 +282,30 @@ run), and the other elements in reversed order. The bad value is undefined
 behavior and can vary between runs. The endpoint was corrected to
 `data + (elements - 1)`, the last valid element. With that fix, the array
 prints in reverse order without stack corruption.
+
+---
+
+### Linked lists
+
+#### BasicLinkedList.c
+
+**Source:** [Linked-Lists/BasicLinkedList.c](Linked-Lists/BasicLinkedList.c)
+
+**Problem:** Build a singly linked list by inserting nodes at the beginning
+and end, then print the node addresses and values.
+
+**Logic:** `head` points to the first node. `init` creates the initial node,
+`addNodeAtBegin` prepends a node, and `addNodeAtEnd` walks to the tail and
+appends a node. `traverse` prints each node from head to tail.
+
+**Program and function flowcharts:**
+
+![Color-coded flowcharts showing main, init, insertion, and traversal flows plus the resulting list](Linked-Lists/BasicLinkedListFlow.svg)
+
+**Implementation notes:** `addNodeAtBegin` and `addNodeAtEnd` have return type
+`int`, but their successful paths do not return a value. `addNodeAtEnd` also
+assumes `head` is non-NULL. Finally, `main` frees only the head node, leaving
+the other allocated nodes unfreed.
 
 ---
 

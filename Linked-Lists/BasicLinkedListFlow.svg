@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1480" viewBox="0 0 1000 1480" role="img" aria-labelledby="title description">
+  <title id="title">Basic linked list program flow</title>
+  <desc id="description">Color-coded overview and function flowcharts for initializing, prepending, appending, and traversing a singly linked list.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172554; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #475569; }
+      .section { font-size: 19px; font-weight: 700; }
+      .label { font-size: 14px; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .action { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .decision { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .terminal { fill: #d1fae5; stroke: #047857; stroke-width: 2; }
+      .error { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; }
+      .warning { fill: #ffedd5; stroke: #ea580c; stroke-width: 2; }
+      .pointer { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+      .edge-label { font-size: 12px; font-weight: 700; fill: #334155; }
+      .white { fill: #fff; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="1480" fill="#ffffff"/>
+  <text class="title" x="30" y="42">Basic singly linked list</text>
+  <text class="subtitle" x="30" y="68">Follow the main program first, then see how each list operation works.</text>
+
+  <g transform="translate(30 88)">
+    <rect class="terminal" x="0" y="0" width="18" height="18" rx="4"/>
+    <text class="small" x="25" y="14">Start / finish</text>
+    <rect class="action" x="145" y="0" width="18" height="18" rx="4"/>
+    <text class="small" x="170" y="14">Operation</text>
+    <path class="decision" d="M290 9 L300 0 L310 9 L300 18 Z"/>
+    <text class="small" x="317" y="14">Decision</text>
+    <rect class="error" x="410" y="0" width="18" height="18" rx="4"/>
+    <text class="small" x="435" y="14">Error path</text>
+    <rect class="warning" x="550" y="0" width="18" height="18" rx="4"/>
+    <text class="small" x="575" y="14">Limitation</text>
+  </g>
+
+  <rect class="panel" x="25" y="125" width="950" height="190" rx="16"/>
+  <text class="section" x="48" y="158">main() — program sequence</text>
+  <g class="label" text-anchor="middle">
+    <rect class="terminal" x="48" y="193" width="100" height="54" rx="22"/>
+    <text x="98" y="226">Start</text>
+    <path class="edge" d="M148 220 H174"/>
+    <rect class="action" x="178" y="193" width="112" height="54" rx="10"/>
+    <text x="234" y="216"><tspan x="234">init</tspan><tspan x="234" dy="18">(100)</tspan></text>
+    <path class="edge" d="M290 220 H310"/>
+    <rect class="action" x="314" y="193" width="132" height="54" rx="10"/>
+    <text x="380" y="216"><tspan x="380">Prepend</tspan><tspan x="380" dy="18">101, then 201</tspan></text>
+    <path class="edge" d="M446 220 H466"/>
+    <rect class="action" x="470" y="193" width="132" height="54" rx="10"/>
+    <text x="536" y="216"><tspan x="536">Append</tspan><tspan x="536" dy="18">501, then 502</tspan></text>
+    <path class="edge" d="M602 220 H622"/>
+    <rect class="action" x="626" y="193" width="112" height="54" rx="10"/>
+    <text x="682" y="216"><tspan x="682">Traverse</tspan><tspan x="682" dy="18">and print</tspan></text>
+    <path class="edge" d="M738 220 H758"/>
+    <rect class="warning" x="762" y="193" width="112" height="54" rx="10"/>
+    <text x="818" y="216"><tspan x="818">Free head</tspan><tspan x="818" dy="18">only</tspan></text>
+    <path class="edge" d="M874 220 H892"/>
+    <rect class="terminal" x="896" y="193" width="62" height="54" rx="22"/>
+    <text x="927" y="226">End</text>
+  </g>
+  <text class="small" x="48" y="282">Insertions produce: 201 → 101 → 100 → 501 → 502 → NULL</text>
+
+  <rect class="panel" x="25" y="335" width="465" height="410" rx="16"/>
+  <text class="section" x="48" y="370">init(data)</text>
+  <g text-anchor="middle" class="label">
+    <rect class="terminal" x="180" y="392" width="150" height="38" rx="19"/>
+    <text x="255" y="416">Start</text>
+    <path class="edge" d="M255 430 V447"/>
+    <path class="decision" d="M255 447 L325 482 L255 517 L185 482 Z"/>
+    <text class="small" x="255" y="478"><tspan x="255">head already</tspan><tspan x="255" dy="15">initialized?</tspan></text>
+    <path class="edge" d="M325 482 H365"/>
+    <text class="edge-label" x="343" y="473">Yes</text>
+    <rect class="error" x="368" y="457" width="105" height="50" rx="9"/>
+    <text class="small" x="420" y="478"><tspan x="420">Print error;</tspan><tspan x="420" dy="15">return -1</tspan></text>
+    <path class="edge" d="M255 517 V538"/>
+    <text class="edge-label" x="271" y="533">No</text>
+    <rect class="action" x="180" y="542" width="150" height="42" rx="9"/>
+    <text class="small" x="255" y="568">Allocate first node</text>
+    <path class="edge" d="M255 584 V596"/>
+    <path class="decision" d="M255 596 L325 626 L255 656 L185 626 Z"/>
+    <text class="tiny" x="255" y="623"><tspan x="255">Allocation</tspan><tspan x="255" dy="13">successful?</tspan></text>
+    <path class="edge" d="M185 626 H130"/>
+    <text class="edge-label" x="154" y="616">No</text>
+    <rect class="error" x="42" y="605" width="88" height="42" rx="8"/>
+    <text class="tiny" x="86" y="623"><tspan x="86">Print error;</tspan><tspan x="86" dy="13">return -2</tspan></text>
+    <path class="edge" d="M255 656 V670"/>
+    <text class="edge-label" x="271" y="669">Yes</text>
+    <rect class="action" x="167" y="674" width="176" height="36" rx="8"/>
+    <text class="tiny" x="255" y="697">Set data; nextNode = NULL</text>
+    <path class="edge" d="M255 710 V720"/>
+    <rect class="terminal" x="200" y="720" width="110" height="20" rx="10"/>
+    <text class="tiny" x="255" y="734">Return 0</text>
+  </g>
+
+  <rect class="panel" x="510" y="335" width="465" height="410" rx="16"/>
+  <text class="section" x="533" y="370">addNodeAtBegin(data)</text>
+  <g text-anchor="middle" class="label">
+    <rect class="terminal" x="668" y="392" width="150" height="38" rx="19"/>
+    <text x="743" y="416">Start</text>
+    <path class="edge" d="M743 430 V447"/>
+    <rect class="action" x="668" y="451" width="150" height="42" rx="9"/>
+    <text class="small" x="743" y="477">Allocate new node</text>
+    <path class="edge" d="M743 493 V505"/>
+    <path class="decision" d="M743 505 L813 535 L743 565 L673 535 Z"/>
+    <text class="tiny" x="743" y="532"><tspan x="743">Allocation</tspan><tspan x="743" dy="13">successful?</tspan></text>
+    <path class="edge" d="M813 535 H858"/>
+    <text class="edge-label" x="834" y="526">No</text>
+    <rect class="error" x="860" y="514" width="100" height="42" rx="8"/>
+    <text class="tiny" x="910" y="532"><tspan x="910">Print error;</tspan><tspan x="910" dy="13">return -2</tspan></text>
+    <path class="edge" d="M743 565 V579"/>
+    <text class="edge-label" x="760" y="576">Yes</text>
+    <rect class="action" x="668" y="583" width="150" height="42" rx="9"/>
+    <text class="small" x="743" y="609">Store data in new node</text>
+    <path class="edge" d="M743 625 V637"/>
+    <rect class="action" x="668" y="641" width="150" height="54" rx="9"/>
+    <text class="tiny" x="743" y="663"><tspan x="743">newNode.nextNode = head</tspan><tspan x="743" dy="15">head = newNode</tspan></text>
+  </g>
+  <rect class="warning" x="548" y="704" width="390" height="28" rx="8"/>
+  <text class="tiny" x="743" y="722" text-anchor="middle">Function ends without returning a success value.</text>
+
+  <rect class="panel" x="25" y="765" width="620" height="440" rx="16"/>
+  <text class="section" x="48" y="800">addNodeAtEnd(data)</text>
+  <text class="small" x="48" y="823" fill="#9a3412">Requires a non-empty list.</text>
+  <g text-anchor="middle" class="label">
+    <rect class="terminal" x="238" y="838" width="150" height="36" rx="18"/>
+    <text class="small" x="313" y="861">Start</text>
+    <path class="edge" d="M313 874 V884"/>
+    <rect class="action" x="238" y="888" width="150" height="36" rx="8"/>
+    <text class="small" x="313" y="911">traverse = head</text>
+    <path class="edge" d="M313 924 V932"/>
+    <path class="decision" d="M313 932 L393 964 L313 996 L233 964 Z"/>
+    <text class="tiny" x="313" y="960"><tspan x="313">Has a next</tspan><tspan x="313" dy="13">node?</tspan></text>
+    <path class="edge" d="M393 964 H520 V1004"/>
+    <text class="edge-label" x="420" y="954">Yes</text>
+    <rect class="action" x="430" y="1008" width="180" height="40" rx="8"/>
+    <text class="small" x="520" y="1033">Advance to nextNode</text>
+    <path class="edge" d="M610 1028 H630 V925 H313 V932"/>
+    <path class="edge" d="M313 996 V1012"/>
+    <text class="edge-label" x="329" y="1008">No: at tail</text>
+    <rect class="action" x="238" y="1016" width="150" height="38" rx="8"/>
+    <text class="small" x="313" y="1040">Allocate new node</text>
+    <path class="edge" d="M313 1054 V1062"/>
+    <path class="decision" d="M313 1062 L383 1088 L313 1114 L243 1088 Z"/>
+    <text class="tiny" x="313" y="1085"><tspan x="313">Allocation</tspan><tspan x="313" dy="13">successful?</tspan></text>
+    <path class="edge" d="M383 1088 H433"/>
+    <text class="edge-label" x="405" y="1079">No</text>
+    <rect class="error" x="436" y="1067" width="170" height="42" rx="8"/>
+    <text class="small" x="521" y="1093">Print error; return -2</text>
+    <path class="edge" d="M313 1114 V1122"/>
+    <text class="edge-label" x="330" y="1121">Yes</text>
+    <rect class="action" x="220" y="1126" width="186" height="36" rx="8"/>
+    <text class="tiny" x="313" y="1149">Set data; link tail; end with NULL</text>
+  </g>
+  <rect class="warning" x="56" y="1170" width="555" height="24" rx="8"/>
+  <text class="tiny" x="333" y="1186" text-anchor="middle">Success path reaches end without returning a value.</text>
+
+  <rect class="panel" x="665" y="765" width="310" height="440" rx="16"/>
+  <text class="section" x="688" y="800">traverse()</text>
+  <g text-anchor="middle" class="label">
+    <rect class="terminal" x="743" y="838" width="150" height="36" rx="18"/>
+    <text class="small" x="818" y="861">Start</text>
+    <path class="edge" d="M818 874 V890"/>
+    <rect class="action" x="743" y="894" width="150" height="38" rx="8"/>
+    <text class="small" x="818" y="918">traverse = head</text>
+    <path class="edge" d="M818 932 V947"/>
+    <path class="decision" d="M818 947 L893 980 L818 1013 L743 980 Z"/>
+    <text class="small" x="818" y="985">Is it NULL?</text>
+    <path class="edge" d="M893 980 H923 V1050"/>
+    <text class="edge-label" x="910" y="970">Yes</text>
+    <rect class="terminal" x="858" y="1054" width="100" height="42" rx="20"/>
+    <text class="tiny" x="908" y="1080">Done</text>
+    <path class="edge" d="M818 1013 V1024"/>
+    <text class="edge-label" x="834" y="1023">No</text>
+    <rect class="action" x="743" y="1028" width="150" height="38" rx="8"/>
+    <text class="tiny" x="818" y="1052">Print address and data</text>
+    <path class="edge" d="M818 1066 V1080"/>
+    <rect class="action" x="743" y="1084" width="150" height="38" rx="8"/>
+    <text class="tiny" x="818" y="1108">Advance to nextNode</text>
+    <path class="edge" d="M743 1103 H706 V980 H739"/>
+  </g>
+  <text class="tiny" x="820" y="1165" text-anchor="middle">Repeat until NULL.</text>
+
+  <rect class="panel" x="25" y="1225" width="950" height="225" rx="16"/>
+  <text class="section" x="48" y="1262">List after all insertions</text>
+  <g text-anchor="middle">
+    <rect class="pointer" x="66" y="1305" width="115" height="64" rx="12"/>
+    <text class="label" x="123" y="1343">head</text>
+    <path class="edge" d="M181 1337 H215"/>
+    <rect class="action" x="219" y="1305" width="120" height="64" rx="10"/>
+    <text class="label" x="279" y="1332"><tspan x="279">data: 201</tspan><tspan x="279" dy="18">next →</tspan></text>
+    <path class="edge" d="M339 1337 H373"/>
+    <rect class="action" x="377" y="1305" width="120" height="64" rx="10"/>
+    <text class="label" x="437" y="1332"><tspan x="437">data: 101</tspan><tspan x="437" dy="18">next →</tspan></text>
+    <path class="edge" d="M497 1337 H531"/>
+    <rect class="action" x="535" y="1305" width="120" height="64" rx="10"/>
+    <text class="label" x="595" y="1332"><tspan x="595">data: 100</tspan><tspan x="595" dy="18">next →</tspan></text>
+    <path class="edge" d="M655 1337 H689"/>
+    <rect class="action" x="693" y="1305" width="120" height="64" rx="10"/>
+    <text class="label" x="753" y="1332"><tspan x="753">data: 501</tspan><tspan x="753" dy="18">next →</tspan></text>
+    <path class="edge" d="M813 1337 H847"/>
+    <rect class="terminal" x="851" y="1305" width="100" height="64" rx="10"/>
+    <text class="label" x="901" y="1332"><tspan x="901">data: 502</tspan><tspan x="901" dy="18">next: NULL</tspan></text>
+  </g>
+  <text class="small" x="48" y="1410">Cleanup note: the current program frees only head, so the remaining nodes are not freed.</text>
+</svg>
