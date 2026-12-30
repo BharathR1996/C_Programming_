@@ -126,6 +126,28 @@ int deleteNode(int data)
     free(current);
 }
 
+/* Insert a new node immediately after the first node with the matching key. */
+int insertNode(int key, int data)
+{
+    node_t *current = NULL;
+    node_t *newNode = NULL;
+
+    /* Search for the key before allocating and linking the new node. */
+    for(current = head; current->data != key; current = current->nextNode);
+    if(current != NULL)
+    {
+        newNode = (node_t *)malloc(sizeof(node_t));
+        if(newNode == NULL)
+        {
+            printf("Memory allocation failed!\n");
+            return -1;
+        }
+        newNode->data = data;
+        newNode->nextNode = current->nextNode;
+        current->nextNode = newNode;
+    }
+}
+
 int main()
 {
     /* Start the list with 100, then prepend 101 and 201. */
@@ -143,6 +165,11 @@ int main()
     printf("is 102 present? %d\n", findElement(102));
 
     deleteNode(501);
+    printf("A Node holding value 501 was deleted\n");
+    traverse();
+
+    insertNode(100, 701);
+    printf("A Node is inserted\n");
 
     traverse();
 
