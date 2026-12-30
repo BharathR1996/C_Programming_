@@ -29,14 +29,31 @@ is present and displays the list after deletion and insertion.
 `int`, but their successful paths do not return a value. `addNodeAtEnd` also
 assumes `head` is non-NULL. `insertNode` assumes the key exists and allocates
 after the first matching node. `deleteNode` assumes the value exists and does
-not support deleting the head node safely. Finally, `main` frees only the head
-node, leaving the other allocated nodes unfreed.
+not support deleting the head node safely. The example does not provide a
+function to free the complete list, so it currently leaves allocated nodes
+unfreed before exit.
 
 **Compile and run:**
 
 ```sh
-gcc -std=c11 -Wall -Wextra -g Linked-Lists/BasicLinkedList.c -o basic_linked_list
-./basic_linked_list
+mkdir -p build/Linked-Lists
+gcc -std=c11 -Wall -Wextra -g -I Linked-Lists \
+  -c Linked-Lists/sll-lib/sll.c \
+  -o build/Linked-Lists/sll.o
+ar rcs build/Linked-Lists/libsll.a build/Linked-Lists/sll.o
+gcc -std=c11 -Wall -Wextra -g -I Linked-Lists \
+  Linked-Lists/BasicLinkedList.c build/Linked-Lists/libsll.a \
+  -o build/Linked-Lists/basic_linked_list
+./build/Linked-Lists/basic_linked_list
 ```
+
+**Executed output:** Memory addresses vary per run. The example reports node
+addresses and values, finds `501`, does not find `102`, deletes `501`, inserts
+`701` after `100`, and prints the final list. GCC also reports
+`-Wreturn-type` warnings for `addNodeAtBegin`, `addNodeAtEnd`, `deleteNode`,
+and `insertNode`.
+
+For the complete compiler warnings, program output, and commit/push log, see
+[Executed terminal transcript](../README.md#executed-terminal-transcript).
 
 ---
