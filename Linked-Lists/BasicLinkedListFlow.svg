@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1480" viewBox="0 0 1000 1480" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1940" viewBox="0 0 1000 1940" role="img" aria-labelledby="title description">
   <title id="title">Basic linked list program flow</title>
-  <desc id="description">Color-coded overview and function flowcharts for initializing, prepending, appending, and traversing a singly linked list.</desc>
+  <desc id="description">Color-coded overview and function flowcharts for initializing, prepending, appending, searching, deleting, inserting, and traversing a singly linked list.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
@@ -26,7 +26,7 @@
     </style>
   </defs>
 
-  <rect width="1000" height="1480" fill="#ffffff"/>
+  <rect width="1000" height="1940" fill="#ffffff"/>
   <text class="title" x="30" y="42">Basic singly linked list</text>
   <text class="subtitle" x="30" y="68">Follow the main program first, then see how each list operation works.</text>
 
@@ -43,31 +43,48 @@
     <text class="small" x="575" y="14">Limitation</text>
   </g>
 
-  <rect class="panel" x="25" y="125" width="950" height="190" rx="16"/>
+  <rect class="panel" x="25" y="125" width="950" height="220" rx="16"/>
   <text class="section" x="48" y="158">main() — program sequence</text>
   <g class="label" text-anchor="middle">
-    <rect class="terminal" x="48" y="193" width="100" height="54" rx="22"/>
-    <text x="98" y="226">Start</text>
-    <path class="edge" d="M148 220 H174"/>
-    <rect class="action" x="178" y="193" width="112" height="54" rx="10"/>
-    <text x="234" y="216"><tspan x="234">init</tspan><tspan x="234" dy="18">(100)</tspan></text>
-    <path class="edge" d="M290 220 H310"/>
-    <rect class="action" x="314" y="193" width="132" height="54" rx="10"/>
-    <text x="380" y="216"><tspan x="380">Prepend</tspan><tspan x="380" dy="18">101, then 201</tspan></text>
-    <path class="edge" d="M446 220 H466"/>
-    <rect class="action" x="470" y="193" width="132" height="54" rx="10"/>
-    <text x="536" y="216"><tspan x="536">Append</tspan><tspan x="536" dy="18">501, then 502</tspan></text>
-    <path class="edge" d="M602 220 H622"/>
-    <rect class="action" x="626" y="193" width="112" height="54" rx="10"/>
-    <text x="682" y="216"><tspan x="682">Traverse</tspan><tspan x="682" dy="18">and print</tspan></text>
-    <path class="edge" d="M738 220 H758"/>
-    <rect class="warning" x="762" y="193" width="112" height="54" rx="10"/>
-    <text x="818" y="216"><tspan x="818">Free head</tspan><tspan x="818" dy="18">only</tspan></text>
-    <path class="edge" d="M874 220 H892"/>
-    <rect class="terminal" x="896" y="193" width="62" height="54" rx="22"/>
-    <text x="927" y="226">End</text>
+    <rect class="terminal" x="48" y="193" width="82" height="54" rx="22"/>
+    <text x="89" y="226">Start</text>
+    <path class="edge" d="M130 220 H150"/>
+    <rect class="action" x="154" y="193" width="112" height="54" rx="10"/>
+    <text x="210" y="216"><tspan x="210">init</tspan><tspan x="210" dy="18">(100)</tspan></text>
+    <path class="edge" d="M266 220 H286"/>
+    <rect class="action" x="290" y="193" width="132" height="54" rx="10"/>
+    <text x="356" y="216"><tspan x="356">Prepend</tspan><tspan x="356" dy="18">101, then 201</tspan></text>
+    <path class="edge" d="M422 220 H442"/>
+    <rect class="action" x="446" y="193" width="132" height="54" rx="10"/>
+    <text x="512" y="216"><tspan x="512">Append</tspan><tspan x="512" dy="18">501, then 502</tspan></text>
+    <path class="edge" d="M578 220 H598"/>
+    <rect class="action" x="602" y="193" width="112" height="54" rx="10"/>
+    <text x="658" y="216"><tspan x="658">Traverse</tspan><tspan x="658" dy="18">and print</tspan></text>
+    <path class="edge" d="M714 220 H734"/>
+    <rect class="action" x="738" y="193" width="112" height="54" rx="10"/>
+    <text x="794" y="216"><tspan x="794">Search</tspan><tspan x="794" dy="18">501, then 102</tspan></text>
+    <path class="edge" d="M850 220 H870"/>
+    <rect class="action" x="874" y="193" width="82" height="54" rx="10"/>
+    <text x="915" y="226" class="small">Delete 501</text>
   </g>
-  <text class="small" x="48" y="282">Insertions produce: 201 → 101 → 100 → 501 → 502 → NULL</text>
+  <g class="label" text-anchor="middle">
+    <path class="edge" d="M915 247 V275"/>
+    <rect class="action" x="48" y="278" width="150" height="46" rx="10"/>
+    <text x="123" y="306"><tspan x="123">Traverse</tspan><tspan x="123" dy="14">and print</tspan></text>
+    <path class="edge" d="M198 301 H218"/>
+    <rect class="action" x="222" y="278" width="150" height="46" rx="10"/>
+    <text x="297" y="306"><tspan x="297">Insert 701</tspan><tspan x="297" dy="14">after 100</tspan></text>
+    <path class="edge" d="M372 301 H392"/>
+    <rect class="action" x="396" y="278" width="150" height="46" rx="10"/>
+    <text x="471" y="306"><tspan x="471">Traverse</tspan><tspan x="471" dy="14">and print</tspan></text>
+    <path class="edge" d="M546 301 H566"/>
+    <rect class="warning" x="570" y="278" width="150" height="46" rx="10"/>
+    <text x="645" y="306"><tspan x="645">Free head</tspan><tspan x="645" dy="14">only</tspan></text>
+    <path class="edge" d="M720 301 H740"/>
+    <rect class="terminal" x="744" y="278" width="82" height="46" rx="22"/>
+    <text x="785" y="306">End</text>
+  </g>
+  <text class="small" x="48" y="336">Before deletion: 201 → 101 → 100 → 501 → 502 → NULL</text>
 
   <rect class="panel" x="25" y="335" width="465" height="410" rx="16"/>
   <text class="section" x="48" y="370">init(data)</text>
@@ -189,26 +206,44 @@
   </g>
   <text class="tiny" x="820" y="1165" text-anchor="middle">Repeat until NULL.</text>
 
-  <rect class="panel" x="25" y="1225" width="950" height="225" rx="16"/>
-  <text class="section" x="48" y="1262">List after all insertions</text>
-  <g text-anchor="middle">
-    <rect class="pointer" x="66" y="1305" width="115" height="64" rx="12"/>
-    <text class="label" x="123" y="1343">head</text>
-    <path class="edge" d="M181 1337 H215"/>
-    <rect class="action" x="219" y="1305" width="120" height="64" rx="10"/>
-    <text class="label" x="279" y="1332"><tspan x="279">data: 201</tspan><tspan x="279" dy="18">next →</tspan></text>
-    <path class="edge" d="M339 1337 H373"/>
-    <rect class="action" x="377" y="1305" width="120" height="64" rx="10"/>
-    <text class="label" x="437" y="1332"><tspan x="437">data: 101</tspan><tspan x="437" dy="18">next →</tspan></text>
-    <path class="edge" d="M497 1337 H531"/>
-    <rect class="action" x="535" y="1305" width="120" height="64" rx="10"/>
-    <text class="label" x="595" y="1332"><tspan x="595">data: 100</tspan><tspan x="595" dy="18">next →</tspan></text>
-    <path class="edge" d="M655 1337 H689"/>
-    <rect class="action" x="693" y="1305" width="120" height="64" rx="10"/>
-    <text class="label" x="753" y="1332"><tspan x="753">data: 501</tspan><tspan x="753" dy="18">next →</tspan></text>
-    <path class="edge" d="M813 1337 H847"/>
-    <rect class="terminal" x="851" y="1305" width="100" height="64" rx="10"/>
-    <text class="label" x="901" y="1332"><tspan x="901">data: 502</tspan><tspan x="901" dy="18">next: NULL</tspan></text>
+  <rect class="panel" x="25" y="1225" width="950" height="350" rx="16"/>
+  <text class="section" x="48" y="1262">findElement(data), deleteNode(data), and insertNode(key, data)</text>
+  <g text-anchor="middle" class="label">
+    <rect class="action" x="48" y="1290" width="250" height="86" rx="12"/>
+    <text x="173" y="1318" font-weight="700">findElement(data)</text>
+    <text class="small" x="173" y="1342"><tspan x="173">Traverse from head.</tspan><tspan x="173" dy="16">Return true on data match;</tspan><tspan x="173" dy="16">otherwise return false.</tspan></text>
+
+    <rect class="warning" x="375" y="1290" width="250" height="86" rx="12"/>
+    <text x="500" y="1318" font-weight="700">deleteNode(data)</text>
+    <text class="small" x="500" y="1342"><tspan x="500">Traverse to first match.</tspan><tspan x="500" dy="16">Relink previous.nextNode,</tspan><tspan x="500" dy="16">then free the matched node.</tspan></text>
+
+    <rect class="action" x="702" y="1290" width="250" height="86" rx="12"/>
+    <text x="827" y="1318" font-weight="700">insertNode(key, data)</text>
+    <text class="small" x="827" y="1342"><tspan x="827">Find first node matching key.</tspan><tspan x="827" dy="16">Allocate, then link new node</tspan><tspan x="827" dy="16">after the matched node.</tspan></text>
   </g>
-  <text class="small" x="48" y="1410">Cleanup note: the current program frees only head, so the remaining nodes are not freed.</text>
+  <text class="warning" x="48" y="1405" style="fill:#9a3412" font-size="14">Current limitations: deletion assumes the value exists and cannot safely delete head; insertion assumes the key exists.</text>
+  <text class="warning" x="48" y="1432" style="fill:#9a3412" font-size="14">Both list-modifying functions have int return types; only allocation failure in insertNode is returned.</text>
+
+  <rect class="panel" x="25" y="1595" width="950" height="225" rx="16"/>
+  <text class="section" x="48" y="1632">Final list after deleteNode(501) and insertNode(100, 701)</text>
+  <g text-anchor="middle">
+    <rect class="pointer" x="66" y="1675" width="115" height="64" rx="12"/>
+    <text class="label" x="123" y="1713">head</text>
+    <path class="edge" d="M181 1707 H215"/>
+    <rect class="action" x="219" y="1675" width="120" height="64" rx="10"/>
+    <text class="label" x="279" y="1702"><tspan x="279">data: 201</tspan><tspan x="279" dy="18">next →</tspan></text>
+    <path class="edge" d="M339 1707 H373"/>
+    <rect class="action" x="377" y="1675" width="120" height="64" rx="10"/>
+    <text class="label" x="437" y="1702"><tspan x="437">data: 101</tspan><tspan x="437" dy="18">next →</tspan></text>
+    <path class="edge" d="M497 1707 H531"/>
+    <rect class="action" x="535" y="1675" width="120" height="64" rx="10"/>
+    <text class="label" x="595" y="1702"><tspan x="595">data: 100</tspan><tspan x="595" dy="18">next →</tspan></text>
+    <path class="edge" d="M655 1707 H689"/>
+    <rect class="action" x="693" y="1675" width="120" height="64" rx="10"/>
+    <text class="label" x="753" y="1702"><tspan x="753">data: 701</tspan><tspan x="753" dy="18">next →</tspan></text>
+    <path class="edge" d="M813 1707 H847"/>
+    <rect class="terminal" x="851" y="1675" width="100" height="64" rx="10"/>
+    <text class="label" x="901" y="1702"><tspan x="901">data: 502</tspan><tspan x="901" dy="18">next: NULL</tspan></text>
+  </g>
+  <text class="small" x="48" y="1785">Cleanup note: the current program frees only head, so the remaining nodes are not freed.</text>
 </svg>
