@@ -10,11 +10,14 @@ Compile and run one source file at a time.
 **Source:** [BasicLinkedList.c](BasicLinkedList.c)
 
 **Problem:** Build a singly linked list by inserting nodes at the beginning
-and end, then print the node addresses and values.
+and end, search for values, delete a matching node, and print the node
+addresses and values.
 
 **Logic:** `head` points to the first node. `init` creates the initial node,
 `addNodeAtBegin` prepends a node, and `addNodeAtEnd` walks to the tail and
-appends a node. `traverse` prints each node from head to tail.
+appends a node. `findElement` searches from the head through the tail,
+`deleteNode` relinks the list around the first matching node, and `traverse`
+prints each remaining node from head to tail.
 
 **Program and function flowcharts:**
 
@@ -23,6 +26,15 @@ appends a node. `traverse` prints each node from head to tail.
 **Implementation notes:** `addNodeAtBegin` and `addNodeAtEnd` have return type
 `int`, but their successful paths do not return a value. `addNodeAtEnd` also
 assumes `head` is non-NULL. Finally, `main` frees only the head node, leaving
-the other allocated nodes unfreed.
+the other allocated nodes unfreed. `findElement` is safe for an empty list,
+but `deleteNode` assumes the value exists and does not support deleting the
+head node safely.
+
+**Compile and run:**
+
+```sh
+gcc -std=c11 -Wall -Wextra -g Linked-Lists/BasicLinkedList.c -o basic_linked_list
+./basic_linked_list
+```
 
 ---

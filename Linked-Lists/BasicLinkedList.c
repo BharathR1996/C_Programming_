@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 /* Each node stores an integer and a pointer to the next node. */
 typedef struct node {
@@ -81,6 +82,7 @@ int addNodeAtEnd(int data)
     newNode->data = data;
     traverse->nextNode = newNode;
     newNode->nextNode = NULL;
+
 }
 
 /* Visit each node from head to tail and print its address and value. */
@@ -94,6 +96,36 @@ void traverse(void)
     }
 }
 
+bool findElement(int data)
+{
+    node_t *findElement = NULL;
+
+    /* Search from the head until the value is found or the list ends. */
+    for(findElement = head; findElement != NULL; findElement = findElement->nextNode)
+    {
+        if(findElement->data == data)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+/* Remove the first matching node and free it after relinking its neighbors. */
+int deleteNode(int data)
+{
+    node_t *current = NULL;
+    node_t *previous = NULL;
+
+    /* Stop at the matching node; this example expects the value to exist. */
+    for(current = head;current->data != data; current = current->nextNode)
+    {
+        previous = current;
+    }
+    previous->nextNode = current->nextNode;
+    free(current);
+}
+
 int main()
 {
     /* Start the list with 100, then prepend 101 and 201. */
@@ -104,6 +136,13 @@ int main()
     /* Append 501 and 502 to the tail. */
     addNodeAtEnd(501);
     addNodeAtEnd(502);
+
+    traverse();
+
+    printf("is 501 present? %d\n", findElement(501));
+    printf("is 102 present? %d\n", findElement(102));
+
+    deleteNode(501);
 
     traverse();
 
